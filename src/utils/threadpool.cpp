@@ -9,7 +9,7 @@ ThreadPool::LocalGuard::LocalGuard(size_t n_threads){
         this_thread_pool=new ThreadPool(n_threads);
 }
 ThreadPool::LocalGuard::~LocalGuard(){
-    if(this_thread_id==npos_tid&&this_thread_pool){
+    if(_alloc){
         delete this_thread_pool;
         this_thread_pool=nullptr;
     }

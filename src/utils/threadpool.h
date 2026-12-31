@@ -81,6 +81,7 @@ public:
     //  as get_thread_pool() will return its parent thread pool.
     class LocalGuard{
         bool _alloc;
+        LocalGuard(LocalGuard&&)=delete;
     public:
         LocalGuard(size_t n_threads=maximum_default_concurrency);
         ~LocalGuard();
@@ -110,9 +111,9 @@ public:
 
     // number of worker threads
     size_t size();
-    // shall not be called from a worker thread of this
-    // otherwise return size() before call
+    // return size() before call
     // internally calls wait_for_all() to ensure no resize while busy
+    // shall not be called from a worker thread of this
     size_t resize(size_t n_threads);
     // return number of unfinished tasks
     size_t busy(){ return m_busy.load(); }
